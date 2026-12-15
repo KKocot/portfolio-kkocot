@@ -1,5 +1,11 @@
 ---
 import type { Translations } from '../i18n';
+import {
+  heroProject as heroProjectData,
+  secondaryProjects as secondaryProjectsData,
+  type ProjectData,
+  type ProjectType,
+} from '../data/projects';
 
 interface Props {
   t: Translations;
@@ -7,151 +13,24 @@ interface Props {
 
 const { t } = Astro.props;
 
-interface ProjectLink {
-  label: string;
-  url: string;
-  primary?: boolean;
-}
+const localize = (project: ProjectData) => ({
+  ...project,
+  description: t.projects.descriptions[project.description],
+  highlights: project.highlights.map(({ metric, color }) => ({
+    label: t.projects.metrics[metric],
+    color,
+  })),
+});
 
-interface Project {
-  title: string;
-  description: string;
-  tags: string[];
-  type: string;
-  links: ProjectLink[];
-}
+const heroProject = localize(heroProjectData);
+const secondaryProjects = secondaryProjectsData.map((row) => row.map(localize));
 
-interface ProjectHighlight {
-  label: string;
-  color: string;
-}
-
-interface MeshBlob {
-  color: string;
-  position: string;
-}
-
-interface FeaturedProject extends Project {
-  gradient: string;
-  accentColor: string;
-  surface: string;
-  highlights: ProjectHighlight[];
-  meshBlobs: MeshBlob[];
-}
-
-const typeColors: Record<string, string> = {
+const typeColors: Record<ProjectType, string> = {
   'Commercial': 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
   'Full-Stack App': 'bg-orange-500/20 text-orange-400 border-orange-500/30',
   'Backend': 'bg-violet-500/20 text-violet-400 border-violet-500/30',
   'Client': 'bg-blue-500/20 text-blue-400 border-blue-500/30',
 };
-
-const heroProject: FeaturedProject = {
-  title: 'ConqSite',
-  description: t.projects.descriptions.conqsite,
-  tags: ['Next.js', 'MongoDB', 'Discord OAuth', 'Konva', 'Leaflet', 'Tailwind'],
-  type: 'Full-Stack App',
-  gradient: 'var(--gradient-conqsite)',
-  accentColor: '#F59E0B',
-  surface: 'linear-gradient(145deg, rgba(0, 70, 48, 0.98) 0%, rgba(0, 35, 27, 0.98) 64%, rgba(198, 151, 254, 0.11) 100%)',
-  highlights: [
-    { label: t.projects.metrics.canvasEditor, color: 'rgba(245, 158, 11, 0.15)' },
-    { label: t.projects.metrics.worldMap, color: 'rgba(239, 68, 68, 0.12)' },
-    { label: t.projects.metrics.premiumSystem, color: 'rgba(245, 158, 11, 0.1)' },
-  ],
-  meshBlobs: [
-    { color: 'rgba(198, 151, 254, 0.14)', position: 'top: -15%; right: -5%;' },
-    { color: 'rgba(0, 211, 242, 0.10)', position: 'bottom: -10%; left: -10%;' },
-  ],
-  links: [
-    { label: 'Live', url: 'https://conqsite.bard-dev.com', primary: true },
-  ],
-};
-
-const secondaryProjects: FeaturedProject[][] = [
-  [
-    {
-      title: 'Elysia Backend',
-      description: t.projects.descriptions.elysiaBackend,
-      tags: ['Bun', 'Elysia', 'MongoDB', 'Zod', 'JWT'],
-      type: 'Backend',
-      gradient: 'var(--gradient-denser)',
-      accentColor: '#8B5CF6',
-      surface: 'var(--surface-card)',
-      highlights: [
-        { label: t.projects.metrics.aiPowered, color: 'rgba(139, 92, 246, 0.15)' },
-      ],
-      meshBlobs: [
-        { color: 'rgba(0, 211, 242, 0.12)', position: 'top: -15%; left: -10%;' },
-        { color: 'rgba(198, 151, 254, 0.08)', position: 'bottom: -10%; right: -5%;' },
-      ],
-      links: [],
-    },
-    {
-      title: 'Denser',
-      description: t.projects.descriptions.denser,
-      tags: ['Next.js', 'TypeScript', 'Hive Blockchain', 'Playwright', 'Turbo'],
-      type: 'Commercial',
-      gradient: 'var(--gradient-denser)',
-      accentColor: '#06B6D4',
-      surface: 'var(--surface-card)',
-      highlights: [
-        { label: t.projects.metrics.openSource, color: 'rgba(139, 92, 246, 0.15)' },
-      ],
-      meshBlobs: [
-        { color: 'rgba(0, 211, 242, 0.12)', position: 'top: -10%; left: -5%;' },
-        { color: 'rgba(198, 151, 254, 0.08)', position: 'bottom: 10%; right: -10%;' },
-      ],
-      links: [
-        { label: 'GitHub', url: 'https://github.com/openhive-network/denser' },
-        { label: 'Blog', url: 'https://blog.openhive.network', primary: true },
-        { label: 'Wallet', url: 'https://wallet.openhive.network', primary: true },
-      ],
-    },
-  ],
-  [
-    {
-      title: 'ProjectHub',
-      description: t.projects.descriptions.projectHub,
-      tags: ['React 19', 'Zustand', 'DnD Kit', 'Recharts', 'Tailwind v4'],
-      type: 'Full-Stack App',
-      gradient: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%)',
-      accentColor: '#F97316',
-      surface: 'var(--surface-card)',
-      highlights: [
-        { label: t.projects.metrics.kanban, color: 'rgba(249, 115, 22, 0.15)' },
-        { label: t.projects.metrics.roleSystem, color: 'rgba(234, 179, 8, 0.12)' },
-      ],
-      meshBlobs: [
-        { color: 'rgba(198, 151, 254, 0.12)', position: 'top: -10%; right: -5%;' },
-        { color: 'rgba(0, 211, 242, 0.10)', position: 'bottom: -15%; left: -10%;' },
-      ],
-      links: [
-        { label: 'Live', url: 'https://projecthub.bard-dev.com', primary: true },
-      ],
-    },
-    {
-      title: 'Stasiak Opal',
-      description: t.projects.descriptions.stasiakOpal,
-      tags: ['React 19', 'TanStack Router', 'Tailwind'],
-      type: 'Client',
-      gradient: 'var(--gradient-denser)',
-      accentColor: '#3B82F6',
-      surface: 'var(--surface-card)',
-      highlights: [
-        { label: t.projects.metrics.clientProject, color: 'rgba(59, 130, 246, 0.15)' },
-        { label: t.projects.metrics.seoOptimized, color: 'rgba(6, 182, 212, 0.12)' },
-      ],
-      meshBlobs: [
-        { color: 'rgba(0, 211, 242, 0.12)', position: 'top: -10%; left: -5%;' },
-        { color: 'rgba(198, 151, 254, 0.08)', position: 'bottom: -15%; right: -10%;' },
-      ],
-      links: [
-        { label: 'Live', url: 'https://stasiak-opal.pl', primary: true },
-      ],
-    },
-  ],
-];
 ---
 
 <section id="projects" class="section-surface-projects py-20 lg:py-28">
