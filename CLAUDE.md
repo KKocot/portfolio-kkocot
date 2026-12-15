@@ -8,28 +8,25 @@ Ten plik dodaje tylko lokalny kontekst projektu `portfolio-v3`. Globalne zasady,
 
 ## Knowledge Base API
 
-Centralna baza wiedzy: `https://Codex.bard-dev.com`
+Centralna baza wiedzy: `https://claude.bard-dev.com`
+
+Kanal glowny: MCP tools `mcp__knowledge-base__*`. Kanal zapasowy: wrapper `~/.claude/bin/kb-curl` (host zaszyty, klucz z Keychain).
 
 ```bash
 # Kontekst tego projektu
-curl -s -H "X-API-Key: $KB_API_KEY" \
-  "https://Codex.bard-dev.com/projects?search=portfolio-v3"
+~/.claude/bin/kb-curl GET "/projects?search=portfolio-v3"
 
 # Stack technologiczny
-curl -s -H "X-API-Key: $KB_API_KEY" \
-  "https://Codex.bard-dev.com/tech-stack?limit=100"
+~/.claude/bin/kb-curl GET "/tech-stack?limit=100"
 
 # Wzorce i konwencje
-curl -s -H "X-API-Key: $KB_API_KEY" \
-  "https://Codex.bard-dev.com/patterns?category=conventions"
+~/.claude/bin/kb-curl GET "/patterns?category=conventions"
 
 # Decyzje architektoniczne
-curl -s -H "X-API-Key: $KB_API_KEY" \
-  "https://Codex.bard-dev.com/decisions"
+~/.claude/bin/kb-curl GET "/decisions"
 
 # Kontekst agenta
-curl -s -H "X-API-Key: $KB_API_KEY" \
-  "https://Codex.bard-dev.com/agent-contexts/by-name/AGENT_NAME/relevant-patterns"
+~/.claude/bin/kb-curl GET "/agent-contexts/by-name/AGENT_NAME/relevant-patterns"
 ```
 
 ## Komendy
