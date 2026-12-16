@@ -26,7 +26,10 @@ const {
   ogImageAlt = 'Portrait of Krzysztof Kocot, Full-Stack Developer from Katowice',
 } = Astro.props;
 
-const siteUrl = 'https://kkocot.dev';
+if (!Astro.site) {
+  throw new Error('`site` must be set in astro.config.mjs (canonical, og:url, hreflang)');
+}
+const siteUrl = Astro.site;
 const resolvedPathname = pathname ?? Astro.url.pathname;
 const canonicalUrl = new URL(resolvedPathname, siteUrl).href;
 const ogLocale = lang === 'pl' ? 'pl_PL' : 'en_US';
@@ -66,9 +69,9 @@ const portraitPreload = await getImage({
       fetchpriority="high"
     />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="pl" href={`${siteUrl}/pl/`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="en" href={new URL('/', siteUrl).href} />
+    <link rel="alternate" hreflang="pl" href={new URL('/pl/', siteUrl).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', siteUrl).href} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
