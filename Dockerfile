@@ -11,7 +11,7 @@ ENV PUBLIC_API_URL=${PUBLIC_API_URL}
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 # Copy source code
 COPY . .

@@ -25,3 +25,11 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 .vercel
+
+# playwright-cli artifacts
+.playwright-cli/
+storage-state-*.json
+*.auth-state.json
+auth.json
+test-results/
+playwright-report/
