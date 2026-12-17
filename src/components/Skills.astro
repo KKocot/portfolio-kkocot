@@ -107,7 +107,7 @@ const skillCategories = [
 
       <!-- LEFT column (desktop) -->
       <div class="skills-orbital__left">
-        {skillCategories.filter(c => c.position.startsWith('left')).map((category, i) => {
+        {skillCategories.filter(c => c.position.startsWith('left')).map((category) => {
           const colors = colorMap[category.color] ?? colorMap.primary;
           return (
             <div class="skill-group">
@@ -136,7 +136,7 @@ const skillCategories = [
 
       <!-- RIGHT column (desktop) -->
       <div class="skills-orbital__right">
-        {skillCategories.filter(c => c.position.startsWith('right')).map((category, i) => {
+        {skillCategories.filter(c => c.position.startsWith('right')).map((category) => {
           const colors = colorMap[category.color] ?? colorMap.primary;
           return (
             <div class="skill-group">
